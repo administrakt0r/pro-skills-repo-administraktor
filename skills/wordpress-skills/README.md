@@ -1,6 +1,6 @@
 # WordPress skills
 
-Four agent-ready skills for WordPress development, covering the full platform:
+Five agent-ready skills for WordPress development, covering the full platform:
 the umbrella workflow, themes, plugins, and WooCommerce stores. They target
 WordPress 7.0 "Armstrong" (released May 20, 2026) and its developer surface —
 the AI Client, Abilities API, PHP-only block registration, DataViews, navigation
@@ -12,6 +12,7 @@ overlays, and the breadcrumbs block.
 | `wordpress-theme-development` | Themes: `theme.json` v3, template hierarchy, block patterns, template parts, navigation overlays, breadcrumbs, block styles, child themes. | [`wordpress-theme-development`](wordpress-theme-development/) |
 | `wordpress-plugin-development` | Plugins: hooks, admin UI, custom tables, REST endpoints, Abilities API, AI Client integration, PHP-only blocks, security, tests. | [`wordpress-plugin-development`](wordpress-plugin-development/) |
 | `wordpress-woocommerce-development` | Stores: product setup, payment gateways, shipping, checkout, custom product types, order automation, store performance. | [`wordpress-woocommerce-development`](wordpress-woocommerce-development/) |
+| `agentards-wp-themes` | Autonomous theme campaign agents (UI/UX, cleanup, features, speed, SEO, security, a11y, compatibility) sharing one safety and verification core; `install` writes a copy-paste `AGENTARDS2/` suite into the repo. | [`agentards-wp-themes`](agentards-wp-themes/) |
 
 ## Provenance and review
 
