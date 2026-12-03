@@ -26,7 +26,7 @@ operating guidance without prescribing a framework or stack.
 
 ## Skills
 
-Thirty-six skills across twelve categories (including 35 native and 1 imported skill). Each row links to the directory you copy.
+Thirty-seven skills across twelve categories (including 36 native and 1 imported skill). Each row links to the directory you copy.
 
 | Skill | Category | Use it for | Location |
 | --- | --- | --- | --- |
@@ -59,6 +59,7 @@ Thirty-six skills across twelve categories (including 35 native and 1 imported s
 | `linux-speed-optimizer` | System administration | Evidence-led, approval-gated Linux performance analysis and tuning, with per-change verification and documented rollback. | [`skills/system-administration-skills/linux-speed-optimizer`](skills/system-administration-skills/linux-speed-optimizer/) |
 | `fossbilling-theme-development` | UI/UX | Creating and debugging FOSSBilling themes: layout block contracts, API form fallbacks, strict Twig rules, flash message bridge, and lifecycle testing. | [`skills/UI-UX-skills/fossbilling-theme-development`](skills/UI-UX-skills/fossbilling-theme-development/) |
 | `tui-design` | UI/UX | Designing and restyling terminal interfaces: layout, color, keyboard and mouse navigation, dashboards, and focus management. | [`skills/UI-UX-skills/TUI-skills`](skills/UI-UX-skills/TUI-skills/) |
+| `agentards-wp-themes` | WordPress | Eight autonomous WordPress-theme campaign agents (UI/UX, dead-code custodian, interactive features, speed, SEO gaps vs Rank Math Free, security, WCAG 2.2 AA, WP/WC/PHP compatibility) sharing one safety core; also installs a copy-paste `AGENTARDS2/` prompt suite into the repo. | [`skills/wordpress-skills/agentards-wp-themes`](skills/wordpress-skills/agentards-wp-themes/) |
 | `wordpress` | WordPress | The end-to-end WordPress workflow: setup, themes, plugins, WooCommerce, performance, security, deployment, and the 7.0 feature set with MCP integration. | [`skills/wordpress-skills/wordpress`](skills/wordpress-skills/wordpress/) |
 | `wordpress-plugin-development` | WordPress | Plugins: hooks, admin UI, REST endpoints, Abilities API, AI Client integration, PHP-only blocks, and security hardening. | [`skills/wordpress-skills/wordpress-plugin-development`](skills/wordpress-skills/wordpress-plugin-development/) |
 | `wordpress-theme-development` | WordPress | Themes from scratch: `theme.json` v3, template hierarchy, block patterns, navigation overlays, breadcrumbs, and block styles. | [`skills/wordpress-skills/wordpress-theme-development`](skills/wordpress-skills/wordpress-theme-development/) |
@@ -92,6 +93,11 @@ corrected for staleness — the release date, the Real-Time Collaboration featur
 that was pulled from 7.0, breadcrumb filter names, navigation-overlay APIs, and
 several broken code samples. Full review notes are in
 [`skills/wordpress-skills/README.md`](skills/wordpress-skills/README.md).
+
+A fifth, native skill, [`agentards-wp-themes`](skills/wordpress-skills/agentards-wp-themes/),
+runs autonomous theme campaign agents (UI/UX, cleanup, features, speed, SEO,
+security, accessibility, compatibility) or installs them as a copy-paste
+`AGENTARDS2/` prompt suite.
 
 Details, prerequisites, and MCP setup: [`skills/wordpress-skills/`](skills/wordpress-skills/).
 
