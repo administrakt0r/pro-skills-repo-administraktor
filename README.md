@@ -26,7 +26,7 @@ operating guidance without prescribing a framework or stack.
 
 ## Skills
 
-Thirty-five skills across twelve categories (including 34 native and 1 imported skill). Each row links to the directory you copy.
+Thirty-six skills across twelve categories (including 35 native and 1 imported skill). Each row links to the directory you copy.
 
 | Skill | Category | Use it for | Location |
 | --- | --- | --- | --- |
@@ -52,6 +52,7 @@ Thirty-five skills across twelve categories (including 34 native and 1 imported 
 | `shell-scripting` | Infrastructure | Writing, debugging, and hardening production-grade Bash and POSIX shell scripts: robust error handling, CLI arguments, and shellcheck compliance. | [`skills/infrastructure-skills/shell-scripting`](skills/infrastructure-skills/shell-scripting/) |
 | `vercel-deployment` | Infrastructure | Configuring and automating web app and serverless deployments on Vercel: `vercel.json`, environment variables, custom domains, and edge middleware. | [`skills/infrastructure-skills/vercel-deployment`](skills/infrastructure-skills/vercel-deployment/) |
 | `content-marketing` | Marketing | Planning and executing high-impact technical content marketing: blog posts, release announcements, developer relations copy, and distribution strategies. | [`skills/marketing-skills/content-marketing`](skills/marketing-skills/content-marketing/) |
+| `seo-marketing-strategy` | Marketing | Finding the live domain, auditing its SEO, researching big and small competitors, and writing `MARKETINGSTRATEGY-OPUS.md`: content plan, verified submission venues, outreach, a 30/60/90-day labour plan, and safe paid gigs. | [`skills/marketing-skills/seo-marketing-strategy`](skills/marketing-skills/seo-marketing-strategy/) |
 | `security-hardening` | Security | Auditing and remediating web app and server vulnerabilities: OWASP Top 10 defenses, security headers (CSP, HSTS), input sanitization, and secrets hygiene. | [`skills/security-skills/security-hardening`](skills/security-skills/security-hardening/) |
 | `seo-optimization` | SEO & Performance | Comprehensive search and AI visibility auditing: indexing, crawl budget, canonicals, hreflang, XML sitemaps, JSON-LD structured data, AEO, and GEO. | [`skills/seo-performance-skills/seo-optimization`](skills/seo-performance-skills/seo-optimization/) |
 | `seo-web-performance` | SEO & Performance | Optimizing web applications for search discoverability and Core Web Vitals: diagnosing and fixing LCP, INP, and CLS bottlenecks, asset delivery, and Lighthouse audits. | [`skills/seo-performance-skills/seo-web-performance`](skills/seo-performance-skills/seo-web-performance/) |
