@@ -678,30 +678,34 @@ function handleApiError(error: unknown): string {
   return `Error: Unexpected error occurred: ${error instanceof Error ? error.message : String(error)}`;
 }
 
-// Create MCP server instance
-const server = new McpServer({
-  name: "example-mcp",
-  version: "1.0.0"
-});
+// Factory: a v1 McpServer serves one transport at a time, so HTTP builds one per request
+function createServer(): McpServer {
+  const server = new McpServer({
+    name: "example-mcp",
+    version: "1.0.0"
+  });
 
-// Register tools
-server.registerTool(
-  "example_search_users",
-  {
-    title: "Search Example Users",
-    description: `[Full description as shown above]`,
-    inputSchema: UserSearchInputSchema,
-    annotations: {
-      readOnlyHint: true,
-      destructiveHint: false,
-      idempotentHint: true,
-      openWorldHint: true
+  // Register tools
+  server.registerTool(
+    "example_search_users",
+    {
+      title: "Search Example Users",
+      description: `[Full description as shown above]`,
+      inputSchema: UserSearchInputSchema,
+      annotations: {
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: true
+      }
+    },
+    async (params: UserSearchInput) => {
+      // Implementation as shown above
     }
-  },
-  async (params: UserSearchInput) => {
-    // Implementation as shown above
-  }
-);
+  );
+
+  return server;
+}
 
 // Main function
 // For stdio (local):
@@ -712,7 +716,7 @@ async function runStdio() {
   }
 
   const transport = new StdioServerTransport();
-  await server.connect(transport);
+  await createServer().connect(transport);
   console.error("MCP server running via stdio");
 }
 
@@ -731,8 +735,13 @@ async function runHTTP() {
       sessionIdGenerator: undefined,
       enableJsonResponse: true
     });
-    res.on('close', () => transport.close());
-    await server.connect(transport);
+    // A v1 McpServer holds one transport at a time: build a fresh server per request
+    const requestServer = createServer();
+    res.on('close', () => {
+      transport.close();
+      requestServer.close();
+    });
+    await requestServer.connect(transport);
     await transport.handleRequest(req, res, req.body);
   });
 
@@ -836,9 +845,15 @@ app.post('/mcp', async (req, res) => {
     enableJsonResponse: true
   });
 
-  res.on('close', () => transport.close());
+  // A v1 McpServer holds one transport at a time: build a fresh server per request
+  // (createServer() is a factory that constructs a McpServer and registers its tools)
+  const requestServer = createServer();
+  res.on('close', () => {
+    transport.close();
+    requestServer.close();
+  });
 
-  await server.connect(transport);
+  await requestServer.connect(transport);
   await transport.handleRequest(req, res, req.body);
 });
 

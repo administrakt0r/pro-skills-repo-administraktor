@@ -54,14 +54,22 @@ class MCPConnection(ABC):
 
     async def list_tools(self) -> list[dict[str, Any]]:
         """Retrieve available tools from the MCP server."""
-        response = await self.session.list_tools()
+        # tools/list is paginated; follow nextCursor to collect every tool.
+        raw_tools = []
+        cursor = None
+        while True:
+            response = await self.session.list_tools(cursor=cursor) if cursor else await self.session.list_tools()
+            raw_tools.extend(response.tools)
+            cursor = getattr(response, "nextCursor", None)
+            if not cursor:
+                break
         return [
             {
                 "name": tool.name,
                 "description": tool.description,
                 "input_schema": tool.inputSchema,
             }
-            for tool in response.tools
+            for tool in raw_tools
         ]
 
     async def call_tool(self, tool_name: str, arguments: dict[str, Any]) -> Any:

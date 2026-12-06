@@ -76,3 +76,10 @@ the agent misused.
   issues parallel tool calls)
 - `reference/evaluation.md`: credential examples read from environment variables
   instead of inline literals
+- `scripts/evaluation.py` / `scripts/connections.py` (fixes from Codex review):
+  tool results are serialized from MCP content models to text; repeated
+  `-e`/`-H` flags accumulate; all final text blocks are joined before answer
+  extraction; `tools/list` follows `nextCursor`; docs and examples put the
+  evaluation file before the variadic `-a`/`-e`/`-H` options
+- `reference/node_mcp_server.md`: the v1 streamable HTTP examples build a fresh
+  server per request through a `createServer()` factory

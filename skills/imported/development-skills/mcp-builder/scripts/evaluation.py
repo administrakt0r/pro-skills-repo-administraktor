@@ -83,6 +83,27 @@ def extract_xml_content(text: str, tag: str) -> str | None:
     return matches[-1].strip() if matches else None
 
 
+def serialize_tool_result(result: Any) -> str:
+    """Turn MCP tool output (pydantic content blocks, dicts, lists) into a string."""
+    if isinstance(result, str):
+        return result
+    if isinstance(result, list):
+        parts = []
+        for item in result:
+            if isinstance(item, str):
+                parts.append(item)
+            elif hasattr(item, "text") and isinstance(item.text, str):
+                parts.append(item.text)
+            elif hasattr(item, "model_dump"):
+                parts.append(json.dumps(item.model_dump(mode="json")))
+            else:
+                parts.append(json.dumps(item, default=str))
+        return "\n".join(parts)
+    if hasattr(result, "model_dump"):
+        return json.dumps(result.model_dump(mode="json"))
+    return json.dumps(result, default=str) if isinstance(result, dict) else str(result)
+
+
 async def agent_loop(
     client: Anthropic,
     model: str,
@@ -117,7 +138,7 @@ async def agent_loop(
             tool_start_ts = time.time()
             try:
                 tool_result = await connection.call_tool(tool_name, tool_input)
-                tool_response = json.dumps(tool_result) if isinstance(tool_result, (dict, list)) else str(tool_result)
+                tool_response = serialize_tool_result(tool_result)
             except Exception as e:
                 tool_response = f"Error executing tool {tool_name}: {str(e)}\n"
                 tool_response += traceback.format_exc()
@@ -146,10 +167,8 @@ async def agent_loop(
         )
         messages.append({"role": "assistant", "content": response.content})
 
-    response_text = next(
-        (block.text for block in response.content if hasattr(block, "text")),
-        None,
-    )
+    text_blocks = [block.text for block in response.content if getattr(block, "type", None) == "text"]
+    response_text = "\n".join(text_blocks) if text_blocks else None
     return response_text, tool_metrics
 
 
@@ -310,14 +329,15 @@ async def main():
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 Examples:
+  # Put eval.xml first: -a/-e/-H take multiple values and would swallow it
   # Evaluate a local stdio MCP server
-  python evaluation.py -t stdio -c python -a my_server.py eval.xml
+  python evaluation.py eval.xml -t stdio -c python -a my_server.py
 
   # Evaluate an SSE MCP server
-  python evaluation.py -t sse -u https://example.com/mcp -H "Authorization: Bearer token" eval.xml
+  python evaluation.py eval.xml -t sse -u https://example.com/mcp -H "Authorization: Bearer token"
 
   # Evaluate an HTTP MCP server with custom model
-  python evaluation.py -t http -u https://example.com/mcp -m claude-sonnet-5-5 eval.xml
+  python evaluation.py eval.xml -t http -u https://example.com/mcp -m claude-sonnet-5-5
         """,
     )
 
@@ -327,12 +347,12 @@ Examples:
 
     stdio_group = parser.add_argument_group("stdio options")
     stdio_group.add_argument("-c", "--command", help="Command to run MCP server (stdio only)")
-    stdio_group.add_argument("-a", "--args", nargs="+", help="Arguments for the command (stdio only)")
-    stdio_group.add_argument("-e", "--env", nargs="+", help="Environment variables in KEY=VALUE format (stdio only)")
+    stdio_group.add_argument("-a", "--args", nargs="+", action="extend", help="Arguments for the command (stdio only)")
+    stdio_group.add_argument("-e", "--env", nargs="+", action="extend", help="Environment variables in KEY=VALUE format (stdio only)")
 
     remote_group = parser.add_argument_group("sse/http options")
     remote_group.add_argument("-u", "--url", help="MCP server URL (sse/http only)")
-    remote_group.add_argument("-H", "--header", nargs="+", dest="headers", help="HTTP headers in 'Key: Value' format (sse/http only)")
+    remote_group.add_argument("-H", "--header", nargs="+", dest="headers", action="extend", help="HTTP headers in 'Key: Value' format (sse/http only)")
 
     parser.add_argument("-o", "--output", type=Path, help="Output file for evaluation report (default: stdout)")
 
