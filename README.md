@@ -26,7 +26,7 @@ operating guidance without prescribing a framework or stack.
 
 ## Skills
 
-Thirty-six skills across twelve categories (including 35 native and 1 imported skill). Each row links to the directory you copy.
+Thirty-seven skills across twelve categories (including 35 native and 2 imported skills). Each row links to the directory you copy.
 
 | Skill | Category | Use it for | Location |
 | --- | --- | --- | --- |
@@ -66,6 +66,7 @@ Thirty-six skills across twelve categories (including 35 native and 1 imported s
 | `readme-writing-skill` | Writing | Interviewing the project, then writing or rewriting a `README.md` with badges, working anchors, and a real quickstart. | [`skills/writing-skills/readme-writing-skill`](skills/writing-skills/readme-writing-skill/) |
 | `writing-copywriting` | Writing | Applying professional copywriting principles across technical documentation, developer communications, microcopy, changelogs, and announcements. | [`skills/writing-skills/writing-copywriting`](skills/writing-skills/writing-copywriting/) |
 | `github-actions-templates` | Imported / Infrastructure | Creating, auditing, and hardening GitHub Actions CI/CD workflows: test automation, Docker builds, Kubernetes deployments, security scanning, matrix builds, reusable workflows, and approval-gated production releases. | [`skills/imported/infrastructure-skills/github-actions-templates`](skills/imported/infrastructure-skills/github-actions-templates/) |
+| `mcp-builder` | Imported / Development | Designing, building, and evaluating MCP servers in TypeScript or Python (FastMCP): tool design, transports, auth, and an evaluation harness that measures agent success. | [`skills/imported/development-skills/mcp-builder`](skills/imported/development-skills/mcp-builder/) |
 
 The name an agent registers comes from each `SKILL.md` frontmatter, which can
 differ from the directory name:
