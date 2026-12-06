@@ -186,6 +186,9 @@ async def evaluate_single_task(
     print(f"Task {task_index + 1}: Running task with question: {qa_pair['question']}")
     response, tool_metrics = await agent_loop(client, model, qa_pair["question"], tools, connection)
 
+    # An empty final response (or max_tokens on a tool-only turn) yields None;
+    # score it as a failed task instead of aborting the whole run.
+    response = response or ""
     response_value = extract_xml_content(response, "response")
     summary = extract_xml_content(response, "summary")
     feedback = extract_xml_content(response, "feedback")

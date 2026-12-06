@@ -507,20 +507,20 @@ async def advanced_search(query: str, ctx: Context) -> str:
 async def interactive_tool(resource_id: str, ctx: Context) -> str:
     '''Tool that can request additional input from users.'''
 
-    # Request sensitive information when needed
-    api_key = await ctx.elicit(
-        prompt="Please provide your API key:",
-        input_type="password"
-    )
+    # Never collect secrets (API keys, passwords, tokens) via ctx.elicit():
+    # form-mode elicitation passes the value through the MCP client, which the
+    # MCP spec prohibits. Read credentials from the server's environment, or
+    # use URL-mode elicitation to send the user to a trusted page.
+    api_key = os.environ["EXAMPLE_API_KEY"]
 
-    # Use the provided key
+    # Form-mode elicitation is fine for non-sensitive input, e.g. a confirmation
     return await api_call(resource_id, api_key)
 ```
 
 **Context capabilities:**
 - `ctx.report_progress(progress, message)` - Report progress for long operations
 - `ctx.log_info(message, data)` / `ctx.log_error()` / `ctx.log_debug()` - Logging
-- `ctx.elicit(prompt, input_type)` - Request input from users
+- `ctx.elicit(...)` - Request non-sensitive input from users (never secrets; see above)
 - `ctx.fastmcp.name` - Access server configuration
 - `ctx.read_resource(uri)` - Read MCP resources
 
