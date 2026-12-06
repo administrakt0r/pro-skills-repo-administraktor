@@ -58,6 +58,27 @@ Corrections applied during review:
   queries and caching, handling dynamic parameter escaping, and preventing false
   positives on `WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude`.
 
+## Official skill baseline
+
+Three of the four skills are built on the official
+[`WordPress/agent-skills`](https://github.com/WordPress/agent-skills) skills
+(GPL-2.0-or-later, synced from commit `2410a9f`, 2026-11-30). Each `SKILL.md` is
+now the official skill body, with its `references/` and `scripts/` copied
+verbatim, plus an "Extended guidance" section that links this repository's
+WordPress 7.0 content, kept in `references/`.
+
+| Our skill | Official base | Extended content |
+| --- | --- | --- |
+| `wordpress` | `wordpress-router` | `references/wp7-workflow.md` |
+| `wordpress-plugin-development` | `wp-plugin-development` | `references/extended-guide.md` |
+| `wordpress-theme-development` | `wp-block-themes` | `references/extended-guide.md` |
+| `wordpress-woocommerce-development` | none upstream | unchanged |
+
+Other official skills worth installing alongside: `wp-project-triage`,
+`wp-block-development`, `wp-rest-api`, `wp-abilities-api`, `wp-interactivity-api`,
+`wp-wpcli-and-ops`, `wp-performance`, `wp-phpstan`, `wp-env`, `wp-playground`,
+`blueprint`, `wp-plugin-directory-guidelines`.
+
 ## Prerequisites
 
 - PHP 7.4 minimum (8.3+ recommended) — WordPress 7.0 raises the floor to 7.4.
