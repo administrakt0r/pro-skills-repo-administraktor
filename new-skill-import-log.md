@@ -10,6 +10,7 @@ security audit results, enhancements, and target paths.
 |-------|----------|---------------|---------|------|--------|------|-------|
 | seo-optimization | seo-performance-skills | /home/q/Desktop/seo-optim-skill (local) | (author's original license) | 2026-10-25 | imported | skills/seo-performance-skills/seo-optimization/ | Enhanced with Common mistakes section; strengthened description; all 9 tests pass |
 | github-actions-templates | infrastructure-skills | https://github.com/wshobson/agents | MIT | 2026-11-01 | imported | skills/imported/infrastructure-skills/github-actions-templates/ | Action versions modernized (checkout@v7, build-push@v7, metadata@v6, slack@v4, codeql@v4, codecov@v5); Trivy security compromise flagged; OIDC deploy pattern; Python 3.9 EOL removed; README and LICENSE added |
+| mcp-builder | development-skills | https://github.com/anthropics/skills | Apache-2.0 | 2026-12-06 | imported | skills/imported/development-skills/mcp-builder/ | Retired default model replaced (claude-sonnet-5-5); eval loop fixed for parallel tool calls; README added |
 
 ## Import log entries
 
@@ -71,3 +72,30 @@ security audit results, enhancements, and target paths.
 **Follow-ups:**
 - Monitor `aquasecurity/trivy-action` for releases beyond `v0.36.0`
 - Add a `references/` folder with GitHub's official workflow syntax reference when expanding this skill
+
+---
+
+### mcp-builder — 2026-12-06
+
+**Upstream:** https://github.com/anthropics/skills (commit: `c82f95bc9d46`)
+**Upstream path:** `skills/mcp-builder/`
+**License:** Apache-2.0 (LICENSE.txt copied as `LICENSE`; no NOTICE file for this skill)
+**Category:** development-skills
+**Path:** `skills/imported/development-skills/mcp-builder/`
+
+**Security Audit:**
+- Prompt injection scan: **CLEAN** — no override/hijack phrasing; the only HTML comment is a `<!-- More qa_pairs... -->` placeholder in an XML example
+- Hidden payloads / Unicode scan: **CLEAN** — no zero-width or bidi characters; non-ASCII is emoji only
+- Obfuscation scan: **CLEAN** — no base64, `eval`/`exec`/`compile`, hex escapes, pickle
+- Command safety / exfiltration: **CLEAN** — no `curl | sh`, no `shell=True`; scripts only call the Anthropic API and the user-specified MCP server; no access to `~/.ssh`, `~/.aws`, `.env`; `rm -rf dist` is a scoped npm clean script
+
+**Enhancements Applied:**
+- Default/example model IDs `claude-3-7-sonnet-20250219` and `claude-3-5-sonnet-20241022` (retired) replaced with `claude-sonnet-5-5`
+- `scripts/evaluation.py`: agent loop now returns a `tool_result` for every `tool_use` block in a turn
+- Credential examples in `reference/evaluation.md` read from environment variables
+- Frontmatter `license: Apache-2.0`; README with provenance and local modifications added
+
+**Verification:** `py_compile` on both scripts passes; frontmatter and relative links checked. The evaluation harness was not run end to end (needs `mcp`, `anthropic`, an API key, and a server).
+
+**Follow-ups:**
+- Re-check the TypeScript SDK v2 guide against the SDK once v2 reaches stable
